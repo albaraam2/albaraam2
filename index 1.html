@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>مركز البراعم للحليب</title>
+<meta name="claude:search" content="صفحة مركز البراعم للحليب، متجر لمستلزمات الرضّع والأطفال: حفاظات وحليب وحبوب إفطار وعناية بالبشرة واحتياجات يومية. تصميم أنيق بالكحلي والكريمي، مع الموقع على الخرائط وأرقام الاتصال. متوفرة بالعربية والإنجليزية والكردية. Landing page for a baby and children's shop in three languages (Arabic, English, Kurdish), with a drifting animated background and a 3D crescent moon.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="مركز البراعم للحليب: حفاظات وحليب أطفال وحبوب إفطار وعناية بالبشرة واحتياجات يومية للرضّع والأطفال. موقع المتجر وأرقام التواصل.">
+<meta name="theme-color" content="#1d2b4f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@500;600&family=Noto+Sans+Arabic:wght@400;600;700&family=Noto+Kufi+Arabic:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbf7ee; --surface:#f3ecdc; --sky:#dde9f1; --butter:#f4e4b0;
+  --ink:#1d2b4f; --muted:#4d5a78; --navy:#1d2b4f; --on-navy:#fbf7ee; --moon:#f4e4b0; --line:#e2d9c4;
+  --serif:"Noto Kufi Arabic","Geeza Pro",sans-serif;
+  --sans:"Noto Sans Arabic","Geeza Pro",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --lh:1.9; --hlh:1.55; --ls:0;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1730; --surface:#16213f; --sky:#1b2a4d; --butter:#2a2f45;
+    --ink:#f6f0e2; --muted:#b4bdd2; --navy:#223463; --on-navy:#fbf7ee; --moon:#f4e4b0; --line:#27355c;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1730; --surface:#16213f; --sky:#1b2a4d; --butter:#2a2f45;
+  --ink:#f6f0e2; --muted:#b4bdd2; --navy:#223463; --on-navy:#fbf7ee; --moon:#f4e4b0; --line:#27355c;
+}
+:root[lang="en"]{
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;
+  --sans:"Nunito Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --lh:1.65; --hlh:1.15; --ls:-.01em;
+}
+:root[lang="ckb"]{--serif:"Noto Naskh Arabic","Geeza Pro",serif;--hlh:1.45}
+:root[lang="ar"] h1{font-size:clamp(28px,6.2vw,46px)}
+:root[lang="ar"] h2{font-size:clamp(24px,4.6vw,34px)}
+:root[lang="ar"] .brand{font-size:18px}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:var(--lh)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--moon);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;padding-top:16px;padding-bottom:16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--serif);font-weight:600;font-size:20px;line-height:1.3}
+.brand svg{width:30px;height:30px;flex:none}
+.langsel{position:relative}
+.lcur{font:inherit;font-size:14px;line-height:1.2;font-weight:700;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;display:flex;align-items:center;gap:8px}
+.lcur svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+.lcur[aria-expanded="true"] svg{transform:rotate(180deg)}
+.lmenu{position:absolute;inset-inline-start:0;top:calc(100% + 8px);min-width:170px;margin:0;padding:6px;list-style:none;background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 30px rgba(14,23,48,.18);z-index:20}
+.lmenu[hidden]{display:none}
+.lopt{width:100%;font:inherit;font-size:15px;line-height:1.4;text-align:start;background:transparent;border:0;color:var(--ink);padding:10px 12px;border-radius:10px;cursor:pointer}
+.lopt:hover,.lopt[aria-selected="true"]{background:var(--surface)}
+.lopt[aria-selected="true"]{font-weight:700}
+.lopt[lang="ar"],.lopt[lang="ckb"]{font-family:"Noto Sans Arabic","Geeza Pro",sans-serif}
+.lopt[lang="en"]{font-family:"Nunito Sans",system-ui,sans-serif}
+nav{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:15px;font-weight:600;order:3;flex-basis:100%}
+nav a{text-decoration:none;color:var(--muted)}
+nav a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:6px}
+
+.hero{display:grid;gap:36px;align-items:center;padding-top:24px;padding-bottom:64px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:var(--hlh);margin:0;letter-spacing:var(--ls)}
+h1{font-size:clamp(32px,7vw,54px)}
+.hero p{max-width:34em;color:var(--muted);margin:18px 0 28px;font-size:18px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;text-decoration:none;font-weight:700;font-size:16px;line-height:1.4;padding:12px 24px;border-radius:999px;border:2px solid var(--navy);transition:transform .15s ease}
+@media (hover:hover){.btn:hover{transform:translateY(-2px)}}
+.btn.main{background:var(--navy);color:var(--on-navy)}
+.btn.ghost{color:var(--ink);border-color:var(--ink)}
+.btn.cream{background:var(--on-navy);color:#1d2b4f;border-color:var(--on-navy)}
+.btn.line{background:transparent;color:var(--on-navy);border-color:var(--on-navy)}
+.arch{justify-self:center;width:min(300px,78%);aspect-ratio:3/4;background:var(--navy);border-radius:999px 999px 28px 28px;overflow:hidden;position:relative}
+.arch svg{position:absolute;inset:0;width:100%;height:100%}
+.moon{transform-origin:50% 40%;animation:sway 9s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+
+section{padding:56px 0}
+.shop{background:var(--surface)}
+h2{font-size:clamp(27px,5vw,38px);max-width:18em}
+.lead{color:var(--muted);max-width:36em;margin:12px 0 0}
+.grid{display:grid;gap:16px;margin-top:34px}
+.item{border-radius:22px;padding:24px 24px 26px;background:var(--bg)}
+.item.sky{background:var(--sky)}
+.item.butter{background:var(--butter)}
+.item svg{width:44px;height:44px;margin-bottom:12px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.item h3{font-size:22px;margin-bottom:4px}
+.item p{margin:0;color:var(--muted);font-size:16px}
+.item.sky p,.item.butter p{color:var(--ink);opacity:.82}
+
+.why{display:grid;gap:30px;margin-top:34px}
+.why div{border-top:2px solid var(--line);padding-top:16px}
+.why h3{font-size:21px;margin-bottom:4px}
+.why p{margin:0;color:var(--muted)}
+
+.visit .box{background:var(--navy);color:var(--on-navy);border-radius:28px;padding:40px 26px;display:grid;gap:32px}
+.visit h2{max-width:14em}
+.visit p{max-width:32em;margin:14px 0 0}
+.place{background:rgba(251,247,238,.09);border-radius:20px;padding:24px;display:grid;gap:16px;align-content:start}
+.place svg{width:40px;height:40px;fill:none;stroke:var(--moon);stroke-width:2;stroke-linejoin:round}
+.place h3{font-size:21px;margin-bottom:4px}
+.place p{margin:0;max-width:none}
+.addr{font-size:20px;font-weight:700;font-family:"Noto Sans Arabic","Geeza Pro",sans-serif}
+.addr-en{opacity:.8;font-size:16px}
+.addr-en:empty{display:none}
+.maps,.acts{display:flex;flex-wrap:wrap;gap:10px}
+
+.nums{display:grid;gap:16px;margin-top:30px}
+.num-card{background:var(--surface);border-radius:22px;padding:24px;display:grid;gap:14px}
+.num-card h3{font-size:18px;color:var(--muted);font-family:var(--sans);font-weight:600}
+.tel{font-family:"Fraunces",Georgia,serif;font-size:clamp(24px,6vw,30px);font-weight:600;text-decoration:none;direction:ltr;unicode-bidi:isolate;display:block;margin-top:-4px;text-align:left}
+html[dir="rtl"] .tel{text-align:right}
+
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;will-change:transform}
+.b1{width:52vmax;height:52vmax;background:var(--sky);top:-18vmax;inset-inline-start:-14vmax;animation:drift1 26s ease-in-out infinite alternate}
+.b2{width:44vmax;height:44vmax;background:var(--butter);top:30vh;inset-inline-end:-16vmax;animation:drift2 32s ease-in-out infinite alternate}
+.b3{width:40vmax;height:40vmax;background:var(--sky);bottom:-20vmax;inset-inline-start:20vw;opacity:.4;animation:drift3 30s ease-in-out infinite alternate}
+@keyframes drift1{to{transform:translate(18vmax,12vmax) scale(1.15)}}
+@keyframes drift2{to{transform:translate(-16vmax,-10vmax) scale(.9)}}
+@keyframes drift3{to{transform:translate(-14vmax,-8vmax) scale(1.2)}}
+.arch{animation:bob 8s ease-in-out infinite;box-shadow:0 30px 70px rgba(29,43,79,.32)}
+.arch::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 45% at 50% 38%,rgba(244,228,176,.24),transparent 70%);animation:pulse 6s ease-in-out infinite}
+.arch canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.arch.on svg{opacity:0}
+@keyframes bob{50%{transform:translateY(-10px)}}
+@keyframes pulse{50%{opacity:.5}}
+.shop{background:color-mix(in srgb,var(--surface) 80%,transparent)}
+.js .rv:not(.in){opacity:0;translate:0 26px}
+.rv{transition:opacity .8s ease var(--d,0s),translate .8s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform .2s ease-out,box-shadow .2s}
+.tilt{transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.tilt:hover{box-shadow:0 18px 40px rgba(29,43,79,.16)}
+@media (prefers-reduced-motion:reduce){.blob,.arch,.arch::before{animation:none}.rv{transition:none}}
+.music{position:fixed;inset-inline-end:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;align-items:center;gap:8px;font:inherit;font-size:15px;font-weight:700;line-height:1;color:var(--on-navy);background:var(--navy);border:2px solid var(--on-navy);border-radius:999px;padding:12px 18px;cursor:pointer;box-shadow:0 8px 24px rgba(14,23,48,.3)}
+.music svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.music[aria-pressed="true"]{background:var(--moon);color:#1d2b4f;border-color:#1d2b4f}
+.music[aria-pressed="true"] svg{animation:note 1.6s ease-in-out infinite}
+@keyframes note{50%{transform:translateY(-3px) rotate(-8deg)}}
+@media (prefers-reduced-motion:reduce){.music svg{animation:none!important}}
+main{position:relative;isolation:isolate}
+.scene{position:absolute;z-index:-1;pointer-events:none;filter:blur(9px);opacity:.8;animation:sceneDrift 40s ease-in-out infinite alternate}
+.s1{top:0;left:0;width:100%;height:780px;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+.shop,.contact{position:relative;isolation:isolate;overflow:hidden}
+.s2,.s3{inset:0;width:100%;height:100%}
+.s3{filter:blur(5px);opacity:.7}
+.shop{background:color-mix(in srgb,var(--surface) 55%,transparent)}
+@keyframes sceneDrift{to{transform:translateX(-2.5%) scale(1.07)}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .scene{opacity:.32}:root:not([data-theme="light"]) .item svg{background:rgba(255,255,255,.08)}}
+:root[data-theme="dark"] .scene{opacity:.32}
+.item svg{width:36px;height:36px;padding:12px;box-sizing:content-box;border-radius:18px;background:rgba(255,255,255,.6);margin-bottom:14px}
+.marqwrap{overflow:hidden;padding:22px 0 10px}
+.marq{background:var(--navy);color:var(--on-navy);transform:rotate(-1.2deg);width:104%;margin-inline-start:-2%;padding:14px 0;overflow:hidden;white-space:nowrap;font-family:var(--serif);font-weight:600;font-size:clamp(18px,3.2vw,26px);box-shadow:0 10px 30px rgba(14,23,48,.18)}
+.track{display:flex;width:max-content;animation:marq 34s linear infinite}
+.track i{font-style:normal;color:var(--moon);flex:none;padding:0 20px;font-size:1.05em;line-height:1}
+.marq:hover .track{animation-play-state:paused}
+@keyframes marq{to{transform:translateX(-50%)}}
+html[dir="rtl"] .track{animation-name:marqr}
+@keyframes marqr{to{transform:translateX(50%)}}
+@media (prefers-reduced-motion:reduce){.scene,.track{animation:none}}
+html,body{overflow-x:hidden}
+html{overscroll-behavior-y:none}
+main{overflow-x:clip}
+.hero>*{min-width:0}
+h1,h2,h3,p,a,span{overflow-wrap:break-word}
+.totop{font-weight:700;text-decoration:none}
+footer{background:var(--navy);color:var(--on-navy);padding:34px 0 96px;font-size:14px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 28px}
+.foot a{text-decoration:none}
+.foot a:hover{text-decoration:underline}
+
+@media (min-width:760px){
+  body{font-size:18px}
+  header .wrap{flex-wrap:nowrap}
+  nav{order:0;flex-basis:auto;margin-inline-start:12px}
+  .hero{grid-template-columns:1.15fr .85fr;padding-top:48px;padding-bottom:88px}
+  .grid{grid-template-columns:repeat(6,1fr)}
+  .item{grid-column:span 2}
+  .item.wide{grid-column:span 3}
+  .why{grid-template-columns:repeat(3,1fr);gap:36px}
+  .nums{grid-template-columns:1fr 1fr}
+  .visit .box{padding:56px 54px;grid-template-columns:1fr 1fr;align-items:center;gap:48px}
+  section{padding:80px 0}
+}
+@media (max-width:759px){.brand{font-size:18px}}
+@media (prefers-reduced-motion:reduce){.moon{animation:none}html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+<script>document.documentElement.className+=" js"</script>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i></div>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top" id="top">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><defs><mask id="bm"><rect width="40" height="40" fill="#fff"/><circle cx="25" cy="15" r="11" fill="#000"/></mask></defs><circle cx="18" cy="21" r="14" mask="url(#bm)" style="fill:var(--ink)"/></svg>
+      <span data-i18n="brand">مركز البراعم للحليب</span>
+    </a>
+    <div class="langsel">
+      <button class="lcur" type="button" id="lcur" aria-haspopup="listbox" aria-expanded="false" aria-controls="lmenu" aria-label="Language / اللغة"><span id="lname">العربية</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button>
+      <ul class="lmenu" id="lmenu" role="listbox" aria-label="Language / اللغة" hidden>
+        <li role="presentation"><button class="lopt" type="button" role="option" data-l="ar" lang="ar" aria-selected="true">العربية</button></li>
+        <li role="presentation"><button class="lopt" type="button" role="option" data-l="en" lang="en" aria-selected="false">English</button></li>
+        <li role="presentation"><button class="lopt" type="button" role="option" data-l="ckb" lang="ckb" aria-selected="false">کوردی</button></li>
+      </ul>
+    </div>
+    <nav>
+      <a href="#products" data-i18n="nav1">منتجاتنا</a>
+      <a href="#why" data-i18n="nav2">لماذا نحن</a>
+      <a href="#visit" data-i18n="nav3">زيارتنا</a>
+      <a href="#contact" data-i18n="nav4">تواصل معنا</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <svg class="scene s1" viewBox="0 0 900 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="sg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#dde9f1"/></radialGradient></defs><g fill="url(#sg)"><ellipse cx="150" cy="120" rx="130" ry="40"/><ellipse cx="230" cy="100" rx="80" ry="50"/><ellipse cx="90" cy="108" rx="60" ry="36"/><ellipse cx="760" cy="470" rx="150" ry="44"/><ellipse cx="840" cy="448" rx="80" ry="50"/><ellipse cx="670" cy="456" rx="70" ry="38"/></g><ellipse cx="640" cy="170" rx="46" ry="58" fill="#f4e4b0"/><path d="M633 224l7 12 7-12z" fill="#f4e4b0"/><path d="M640 236c-14 40 14 70 0 110" stroke="#4d5a78" stroke-width="3" fill="none"/><ellipse cx="740" cy="250" rx="38" ry="48" fill="#b9d3e6"/><path d="M734 296l6 10 6-10z" fill="#b9d3e6"/><path d="M740 306c-12 34 12 56 0 92" stroke="#4d5a78" stroke-width="3" fill="none"/><ellipse cx="560" cy="300" rx="34" ry="43" fill="#6f87b5"/><path d="M555 341l5 9 5-9z" fill="#6f87b5"/><path d="M560 350c-10 30 10 50 0 80" stroke="#4d5a78" stroke-width="3" fill="none"/><g fill="#f4e4b0"><path d="M120 330l6 16 16 6-16 6-6 16-6-16-16-6 16-6z"/><path d="M330 220l5 12 12 5-12 5-5 12-5-12-12-5 12-5z"/><circle cx="450" cy="90" r="6"/><circle cx="60" cy="480" r="8"/></g></svg>
+  <div class="wrap hero">
+    <div>
+      <h1 data-i18n="h1">كل ما يحتاجه صغيرك، في مكان هادئ واحد.</h1>
+      <p data-i18n="heroP">من أول حفاظة إلى أول وعاء من حبوب الإفطار، يوفّر مركز البراعم للحليب ما يحتاجه الرضّع والأطفال، مع فريق يسعده مساعدتك في الاختيار.</p>
+      <div class="btns">
+        <a class="btn main" href="#products" data-i18n="cta1">تصفّح منتجاتنا</a>
+        <a class="btn ghost" href="#visit" data-i18n="cta2">موقع المتجر</a>
+      </div>
+    </div>
+    <div class="arch" role="img" aria-label="هلال ونجوم على سماء كحلية" data-i18n-aria="art">
+      <svg viewBox="0 0 300 400" aria-hidden="true">
+        <defs><mask id="cm"><rect width="300" height="400" fill="#fff"/><circle cx="178" cy="150" r="58" fill="#000"/></mask></defs>
+        <g class="moon"><circle cx="140" cy="168" r="66" fill="#f4e4b0" mask="url(#cm)"/></g>
+        <g fill="#fbf7ee">
+          <path d="M66 86l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/>
+          <path d="M232 74l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/>
+          <path d="M214 232l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/>
+          <circle cx="96" cy="262" r="3"/><circle cx="48" cy="190" r="2.5"/><circle cx="254" cy="150" r="2.5"/>
+        </g>
+        <path d="M0 340c40-26 84-30 130-12s96 22 170-8v80H0z" fill="#fbf7ee" opacity=".12"/>
+        <path d="M0 372c60-20 110-18 160-4s96 8 140-6v38H0z" fill="#fbf7ee" opacity=".2"/>
+      </svg>
+    </div>
+  </div>
+
+<div class="marqwrap" aria-hidden="true"><div class="marq"><div class="track"><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i></div></div></div>
+  <section class="shop" id="products">
+  <svg class="scene s2" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g transform="rotate(-10 140 500)"><rect x="80" y="440" width="120" height="120" rx="16" fill="#f4e4b0"/><rect x="190" y="450" width="110" height="110" rx="16" fill="#b9d3e6" transform="rotate(8 245 505)"/></g><rect x="140" y="320" width="100" height="100" rx="14" fill="#6f87b5" transform="rotate(6 190 370)"/><g fill="#e8d3ad"><circle cx="850" cy="150" r="70"/><circle cx="795" cy="95" r="26"/><circle cx="905" cy="95" r="26"/><ellipse cx="850" cy="290" rx="80" ry="95"/></g><circle cx="850" cy="165" r="30" fill="#f3e6c8"/><circle cx="828" cy="140" r="6" fill="#4d5a78"/><circle cx="872" cy="140" r="6" fill="#4d5a78"/><ellipse cx="850" cy="158" rx="9" ry="6" fill="#4d5a78"/><g transform="rotate(18 520 480)"><rect x="470" y="400" width="100" height="170" rx="26" fill="#dde9f1"/><rect x="490" y="372" width="60" height="36" rx="12" fill="#f4e4b0"/><ellipse cx="520" cy="352" rx="18" ry="26" fill="#f4e4b0"/></g></svg>
+    <div class="wrap">
+      <h2 data-i18n="pH">ما نوفّره</h2>
+      <p class="lead" data-i18n="pLead">مستلزمات يومية للرضّع والأطفال مجتمعة في متجر واحد، فتكفيك زيارة واحدة.</p>
+      <div class="grid">
+        <article class="item wide sky">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 14h36v8c0 8-6 14-12 14h-1l-5-6-5 6h-1C12 36 6 30 6 22z"/><path d="M6 14c6 4 30 4 36 0"/></svg>
+          <h3 data-i18n="d1t">الحفاظات</h3>
+          <p data-i18n="d1p">مقاسات من حديثي الولادة حتى سن المشي، لتنتقل إلى مقاس أكبر مع نموّ طفلك.</p>
+        </article>
+        <article class="item wide butter">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M20 6h8v5h-8z"/><path d="M18 11h12l3 7v22a3 3 0 0 1-3 3H18a3 3 0 0 1-3-3V18z"/><path d="M15 26h18"/></svg>
+          <h3 data-i18n="d2t">الحليب</h3>
+          <p data-i18n="d2p">حليب للرضّع وحليب للنمو لكل مرحلة. أخبرنا بعمر طفلك وسندلّك على الرفّ المناسب.</p>
+        </article>
+        <article class="item">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 22h36c0 10-8 18-18 18S6 32 6 22z"/><path d="M16 15c-2-3 2-5 0-8M24 15c-2-3 2-5 0-8M32 15c-2-3 2-5 0-8"/></svg>
+          <h3 data-i18n="d3t">حبوب الإفطار</h3>
+          <p data-i18n="d3p">وجبات إفطار أولى سهلة، وأصناف يحبها الصغار في صباحات المدرسة.</p>
+        </article>
+        <article class="item">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6c8 10 12 16 12 23a12 12 0 0 1-24 0c0-7 4-13 12-23z"/><path d="M18 30a6 6 0 0 0 6 6"/></svg>
+          <h3 data-i18n="d4t">الاستحمام والعناية بالبشرة</h3>
+          <p data-i18n="d4p">مستحضرات لطيفة مصمَّمة لبشرة الأطفال.</p>
+        </article>
+        <article class="item">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 40S7 30 7 18a9 9 0 0 1 17-4 9 9 0 0 1 17 4c0 12-17 22-17 22z"/></svg>
+          <h3 data-i18n="d5t">احتياجات يومية</h3>
+          <p data-i18n="d5p">رضّاعات ومناديل مبلّلة وتلك الأشياء الصغيرة التي تحتاجها على عجل.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="why">
+    <div class="wrap">
+      <h2 data-i18n="wH">التسوّق معنا أسهل</h2>
+      <div class="why">
+        <div>
+          <h3 data-i18n="w1t">كل شيء في مكان واحد</h3>
+          <p data-i18n="w1p">حفاظات وحليب وحبوب ومنتجات عناية معاً، فتتنقّل أقل.</p>
+        </div>
+        <div>
+          <h3 data-i18n="w2t">اسألنا عن أي شيء</h3>
+          <p data-i18n="w2p">لست متأكداً من المقاس أو نوع الحليب المناسب لعمر طفلك؟ اسأل وسنساعدك على الاختيار.</p>
+        </div>
+        <div>
+          <h3 data-i18n="w3t">خصومات وأسعار مناسبة</h3>
+          <p data-i18n="w3p">نقدّم خصومات واسعة وأسعاراً تناسب ميزانية كل عائلة.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="visit" id="visit">
+    <div class="wrap">
+      <div class="box">
+        <div>
+          <h2 data-i18n="vH">تفضّل بزيارتنا</h2>
+          <p data-i18n="vP">مرّ بنا وأخبرنا بما تحتاج.</p>
+        </div>
+        <div class="place">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 43S10 30 10 19a14 14 0 0 1 28 0c0 11-14 24-14 24z"/><circle cx="24" cy="19" r="5"/></svg>
+          <div>
+            <h3 data-i18n="fT">موقع المتجر</h3>
+            <p class="addr" dir="rtl" lang="ar">شارع الزيتون - المطيحة</p>
+            <p class="addr-en" data-i18n="addr2"></p>
+          </div>
+          <div class="maps">
+            <a class="btn cream" href="https://maps.apple.com/place?coordinate=30.478913,47.830790&amp;name=%D8%B4%D8%A7%D8%B1%D8%B9%20%D8%A7%D9%84%D8%B2%D9%8A%D8%AA%D9%88%D9%86%20-%20%D8%A7%D9%84%D9%85%D8%B7%D9%8A%D8%AD%D8%A9&amp;map=explore" target="_blank" rel="noopener" data-i18n="apple">افتح في خرائط Apple</a>
+            <a class="btn line" href="https://www.google.com/maps/search/?api=1&amp;query=30.478913,47.830790" target="_blank" rel="noopener" data-i18n="google">افتح في خرائط Google</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+  <svg class="scene s3" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="120" cy="140" r="70" fill="#f4e4b0" opacity=".7"/><circle cx="300" cy="420" r="46" fill="#b9d3e6" opacity=".8"/><circle cx="520" cy="100" r="38" fill="#fff" opacity=".8"/><circle cx="760" cy="330" r="86" fill="#dde9f1" opacity=".9"/><circle cx="900" cy="90" r="52" fill="#f4e4b0" opacity=".6"/><circle cx="640" cy="500" r="40" fill="#6f87b5" opacity=".4"/><circle cx="60" cy="480" r="34" fill="#fff" opacity=".7"/></svg>
+    <div class="wrap">
+      <h2 data-i18n="cH">اتصل بنا أو راسلنا</h2>
+      <p class="lead" data-i18n="cLead">اسأل عن المقاسات أو الأعمار أو ما هو متوفر لدينا. يسعدنا مساعدتك.</p>
+      <div class="nums">
+        <div class="num-card">
+          <h3 data-i18n="ph1">الهاتف الأول</h3>
+          <a class="tel" href="tel:+9647735567199" dir="ltr">+964 773 556 7199</a>
+          <div class="acts">
+            <a class="btn main" href="tel:+9647735567199" data-i18n="call">اتصال</a>
+            <a class="btn ghost" href="https://wa.me/9647735567199" target="_blank" rel="noopener" data-i18n="wa">واتساب</a>
+          </div>
+        </div>
+        <div class="num-card">
+          <h3 data-i18n="ph2">الهاتف الثاني</h3>
+          <a class="tel" href="tel:+9647805889167" dir="ltr">+964 780 588 9167</a>
+          <div class="acts">
+            <a class="btn main" href="tel:+9647805889167" data-i18n="call">اتصال</a>
+            <a class="btn ghost" href="https://wa.me/9647805889167" target="_blank" rel="noopener" data-i18n="wa">واتساب</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span data-i18n="copy">© 2026 مركز البراعم للحليب</span>
+    <span><a href="tel:+9647735567199" dir="ltr">+964 773 556 7199</a> &nbsp;|&nbsp; <a href="tel:+9647805889167" dir="ltr">+964 780 588 9167</a></span>
+    <a class="totop" href="#top" data-i18n="top">العودة للأعلى</a>
+  </div>
+</footer>
+<button class="music" id="music" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg><span data-i18n="music">موسيقى</span></button>
+
+<script>
+(function(){
+  var els=[].slice.call(document.querySelectorAll("[data-i18n]"));
+  var arias=[].slice.call(document.querySelectorAll("[data-i18n-aria]"));
+  var descMeta=document.querySelector('meta[name="description"]');
+  var T={ar:{}};
+  els.forEach(function(e){T.ar[e.getAttribute("data-i18n")]=e.textContent});
+  arias.forEach(function(e){T.ar[e.getAttribute("data-i18n-aria")]=e.getAttribute("aria-label")});
+  T.ar.title=document.title; T.ar.desc=descMeta.getAttribute("content");
+
+  T.en={
+    title:"Al-Baraam Milk Center",
+    desc:"Al-Baraam Milk Center: diapers, infant milk, cereals, bath and skin care and everyday essentials for babies and children. Find the shop and call us.",
+    brand:"Al-Baraam Milk Center", nav1:"What we carry", nav2:"Why families come", nav3:"Visit", nav4:"Contact",
+    h1:"Everything for your little one, in one calm place.",
+    heroP:"From the first diaper to the first bowl of cereal, Al-Baraam Milk Center has what babies and young children need, and people who are glad to help you choose.",
+    cta1:"See what we carry", cta2:"Shop location", art:"A crescent moon and stars on a navy sky",
+    pH:"What we carry", pLead:"Everyday things for babies and children, gathered in one shop so a single visit is enough.",
+    d1t:"Diapers", d1p:"Sizes from newborn to toddler, so you can move up as your child grows.",
+    d2t:"Milk", d2p:"Infant and growing-up milk for each stage. Tell us your child’s age and we’ll show you the shelf.",
+    d3t:"Cereals", d3p:"Easy first breakfasts and school-morning favourites.",
+    d4t:"Bath and skin care", d4p:"Gentle cosmetics made for children’s skin.",
+    d5t:"Everyday needs", d5p:"Bottles, wipes and the small things you always need in a hurry.",
+    wH:"Shopping with us is easier",
+    w1t:"One stop", w1p:"Diapers, milk, cereal and care products together, so there is less running around.",
+    w2t:"Ask us anything", w2p:"Not sure which size or which milk fits your child’s age? Ask, and we’ll help you choose.",
+    w3t:"Discounts and fair prices", w3p:"Wide discounts and prices that suit every family’s budget.",
+    vH:"Come and see us", vP:"Drop in and tell us what you need.",
+    fT:"Find the shop", addr2:"Olive Street, Al-Mutaihah", apple:"Open in Apple Maps", google:"Open in Google Maps",
+    cH:"Call or message us", cLead:"Ask about sizes, ages or what is on the shelves. We’re happy to help.",
+    ph1:"Phone 1", ph2:"Phone 2", call:"Call", wa:"WhatsApp", copy:"© 2026 Al-Baraam Milk Center", music:"Music", top:"Back to top"
+  };
+
+  T.ckb={
+    title:"ناوەندی شیری البراعم",
+    desc:"ناوەندی شیری البراعم: دایپەر، شیر، سیریاڵ، چاودێری پێست و پێداویستییە ڕۆژانەکانی کۆرپە و منداڵان. شوێنی دووکان و ژمارەکانی پەیوەندی.",
+    brand:"ناوەندی شیری البراعم", nav1:"بەرهەمەکانمان", nav2:"بۆچی ئێمە", nav3:"سەردانمان بکە", nav4:"پەیوەندی",
+    h1:"هەموو ئەوەی منداڵەکەت پێویستیەتی، لە یەک شوێنی ئارامدا.",
+    heroP:"لە یەکەم دایپەرەوە تا یەکەم قاپی سیریاڵی بەیانیان، ناوەندی شیری البراعم ئەو شتانە دابین دەکات کە کۆرپە و منداڵان پێویستیانە، لەگەڵ کەسانێک کە بە دڵخۆشییەوە یارمەتیت دەدەن بۆ هەڵبژاردن.",
+    cta1:"بەرهەمەکانمان ببینە", cta2:"شوێنی دووکان", art:"مانگێکی نیوە و ئەستێرە لەسەر ئاسمانێکی شینی تۆخ",
+    pH:"ئەوەی دابینی دەکەین", pLead:"پێداویستییە ڕۆژانەکانی کۆرپە و منداڵان لە یەک دووکاندا کۆکراونەتەوە، بۆ ئەوەی یەک سەردان بەس بێت.",
+    d1t:"دایپەر", d1p:"قەبارە لە تازە لەدایکبووەوە تا منداڵی هەنگاونەر، تا لەگەڵ گەورەبوونی منداڵەکەت قەبارەکە بگۆڕیت.",
+    d2t:"شیر", d2p:"شیری کۆرپە و شیری گەشە بۆ هەموو قۆناغێک. تەمەنی منداڵەکەمان پێ بڵێ و ڕەفەی گونجاوت نیشان دەدەین.",
+    d3t:"سیریاڵ", d3p:"یەکەم نانی بەیانی ئاسان و ئەو جۆرانەی منداڵان لە بەیانیانی قوتابخانە خۆشیان دەوێن.",
+    d4t:"خۆشۆردن و چاودێری پێست", d4p:"ئامرازی ناسک کە تایبەتن بە پێستی منداڵان.",
+    d5t:"پێداویستی ڕۆژانە", d5p:"شووشەی شیر، دەستەسڕی تەڕ و ئەو شتە بچووکانەی بە پەلە پێویستن.",
+    wH:"بازاڕکردن لەگەڵ ئێمە ئاسانترە",
+    w1t:"هەموو شتێک لە یەک شوێن", w1p:"دایپەر، شیر، سیریاڵ و بەرهەمی چاودێری پێکەوە، بۆ ئەوەی کەمتر بگەڕێیت.",
+    w2t:"هەر شتێک بپرسە", w2p:"دڵنیا نیت کام قەبارە یان کام شیر لەگەڵ تەمەنی منداڵەکەتدا دەگونجێت؟ بپرسە و یارمەتیت دەدەین هەڵبژێریت.",
+    w3t:"داشکاندن و نرخی گونجاو", w3p:"داشکاندنی فراوان و نرخێک کە لەگەڵ بودجەی هەر خێزانێکدا بگونجێت.",
+    vH:"وەرە بمانبینە", vP:"سەرمان لێ بدە و ئەوەی پێویستتە پێمان بڵێ.",
+    fT:"شوێنی دووکان", addr2:"", apple:"لە نەخشەی Apple بیکەرەوە", google:"لە Google Maps بیکەرەوە",
+    cH:"پەیوەندیمان پێوە بکە یان نامە بنێرە", cLead:"دەربارەی قەبارە، تەمەن یان ئەوەی هەمانە بپرسە. بە دڵخۆشییەوە یارمەتیت دەدەین.",
+    ph1:"تەلەفۆنی یەکەم", ph2:"تەلەفۆنی دووەم", call:"پەیوەندی", wa:"واتسئاپ", copy:"© 2026 ناوەندی شیری البراعم", music:"مۆسیقا", top:"بگەڕێوە سەرەوە"
+  };
+
+  var dirs={ar:"rtl",ckb:"rtl",en:"ltr"};
+  function apply(l){
+    if(!T[l]) l="ar";
+    var t=T[l];
+    els.forEach(function(e){var k=e.getAttribute("data-i18n"); e.textContent=(t[k]!==undefined?t[k]:T.ar[k])});
+    arias.forEach(function(e){var k=e.getAttribute("data-i18n-aria"); e.setAttribute("aria-label",t[k]||T.ar[k])});
+    var h=document.documentElement; h.lang=l; h.dir=dirs[l];
+    document.title=t.title||T.ar.title;
+    descMeta.setAttribute("content",t.desc||T.ar.desc);
+    lname.textContent=names[l];
+    opts.forEach(function(b){b.setAttribute("aria-selected",b.getAttribute("data-l")===l?"true":"false")});
+    try{localStorage.setItem("lang",l)}catch(e){}
+  }
+  var names={ar:"العربية",en:"English",ckb:"کوردی"};
+  var cur=document.getElementById("lcur"), menu=document.getElementById("lmenu"), lname=document.getElementById("lname");
+  var opts=[].slice.call(document.querySelectorAll(".lopt"));
+  function setMenu(open){menu.hidden=!open;cur.setAttribute("aria-expanded",open?"true":"false")}
+  cur.addEventListener("click",function(e){e.stopPropagation();setMenu(menu.hidden)});
+  opts.forEach(function(b){b.addEventListener("click",function(){apply(b.getAttribute("data-l"));setMenu(false);cur.focus()})});
+  document.addEventListener("click",function(e){if(!menu.hidden&&!menu.contains(e.target))setMenu(false)});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!menu.hidden){setMenu(false);cur.focus()}});
+  var saved="ar";
+  try{saved=localStorage.getItem("lang")||"ar"}catch(e){}
+  if(saved!=="ar") apply(saved);
+})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+var fine=window.matchMedia&&matchMedia("(hover: hover)").matches;
+var targets=[];
+[".hero > div:first-child > *",".wrap > h2",".lead",".grid .item",".why > div",".visit .box > *",".num-card"].forEach(function(sel){
+[].forEach.call(document.querySelectorAll(sel),function(e,i){e.classList.add("rv");e.style.setProperty("--d",(Math.min(i,5)*0.09)+"s");targets.push(e)});
+});
+function showAll(){targets.forEach(function(t){t.classList.add("in")})}
+if(reduce||!("IntersectionObserver" in window)){showAll()}else{
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});
+targets.forEach(function(t){io.observe(t)});
+}
+if(fine&&!reduce){
+[].forEach.call(document.querySelectorAll(".item,.num-card,.place"),function(el){
+el.classList.add("tilt");
+el.addEventListener("pointermove",function(e){var r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.setProperty("--rx",(-y*8).toFixed(2)+"deg");el.style.setProperty("--ry",(x*8).toFixed(2)+"deg")});
+el.addEventListener("pointerleave",function(){el.style.setProperty("--rx","0deg");el.style.setProperty("--ry","0deg")});
+});
+}
+var arch=document.querySelector(".arch");
+if(!arch||typeof THREE==="undefined")return;
+try{
+var canvas=document.createElement("canvas");
+var renderer=new THREE.WebGLRenderer({canvas:canvas,alpha:true,antialias:true});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+var scene=new THREE.Scene();
+var cam=new THREE.PerspectiveCamera(40,.75,.1,50);cam.position.set(0,0,6.2);
+scene.add(new THREE.AmbientLight(0xffffff,.65));
+var key=new THREE.DirectionalLight(0xfff3d1,.95);key.position.set(2.5,3,4);scene.add(key);
+var rim=new THREE.PointLight(0x9bbcff,.9,12);rim.position.set(-3,-1,2);scene.add(rim);
+var R=1,r=.8,d=.42,cx=(d*d+R*R-r*r)/(2*d),cy=Math.sqrt(R*R-cx*cx);
+var a1=Math.atan2(cy,cx),b1=Math.atan2(cy,cx-d);
+var shape=new THREE.Shape();
+shape.absarc(0,0,R,a1,Math.PI*2-a1,false);
+shape.absarc(d,0,r,Math.PI*2-b1,b1,true);
+var geo=new THREE.ExtrudeGeometry(shape,{depth:.35,bevelEnabled:true,bevelSize:.04,bevelThickness:.06,bevelSegments:4,curveSegments:56});
+geo.center();
+var moon=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:0xf4e4b0,roughness:.38,metalness:.15,emissive:0x3a2f0a,emissiveIntensity:.35}));
+moon.scale.set(1.15,1.15,1.15);moon.rotation.z=.25;scene.add(moon);
+var N=260,pos=new Float32Array(N*3),i;
+for(i=0;i<N;i++){pos[i*3]=(Math.random()-.5)*7;pos[i*3+1]=(Math.random()-.5)*9;pos[i*3+2]=-1-Math.random()*5}
+var sg=new THREE.BufferGeometry();sg.setAttribute("position",new THREE.BufferAttribute(pos,3));
+var stars=new THREE.Points(sg,new THREE.PointsMaterial({color:0xfbf7ee,size:.045,transparent:true,opacity:.9}));
+scene.add(stars);
+var cols=[0xdde9f1,0xf4e4b0,0xfbf7ee,0xdde9f1,0xf4e4b0],orbs=[];
+[[-1.25,-1.2,.2],[1.3,-.8,.15],[-1.1,1.6,.12],[1.15,1.5,.18],[.2,-1.9,.1]].forEach(function(c,k){
+var m=new THREE.Mesh(new THREE.SphereGeometry(c[2],24,24),new THREE.MeshStandardMaterial({color:cols[k],roughness:.3,metalness:.1}));
+m.position.set(c[0],c[1],.6);scene.add(m);orbs.push({mesh:m,x:c[0],y:c[1],s:.7+k*.13,p:k*1.7});
+});
+arch.appendChild(canvas);arch.classList.add("on");
+var tx=0,ty=0,t0=performance.now(),running=false,vis=true,raf=0;
+function size(){var w=arch.clientWidth,h=arch.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+function frame(now){
+var t=((now||performance.now())-t0)/1000;
+moon.rotation.y=Math.sin(t*.7)*.55+tx*.5;
+moon.rotation.x=ty*.3+Math.sin(t*.5)*.08;
+moon.position.y=.3+Math.sin(t*1.1)*.08;
+stars.rotation.z=t*.02;
+orbs.forEach(function(o){o.mesh.position.y=o.y+Math.sin(t*o.s+o.p)*.18;o.mesh.position.x=o.x+Math.cos(t*o.s*.7+o.p)*.1});
+renderer.render(scene,cam);
+if(running)raf=requestAnimationFrame(frame);
+}
+function start(){if(running||reduce||!vis||document.hidden)return;running=true;raf=requestAnimationFrame(frame)}
+function stop(){running=false;cancelAnimationFrame(raf)}
+size();frame();
+window.addEventListener("resize",function(){size();if(!running)frame()});
+if(!reduce){
+window.addEventListener("pointermove",function(e){tx=(e.clientX/window.innerWidth-.5)*2;ty=(e.clientY/window.innerHeight-.5)*2},{passive:true});
+document.addEventListener("visibilitychange",function(){document.hidden?stop():start()});
+if("IntersectionObserver" in window){new IntersectionObserver(function(es){vis=es[0].isIntersecting;vis?start():stop()}).observe(arch)}else{start()}
+}
+canvas.addEventListener("webglcontextlost",function(e){e.preventDefault();stop();arch.classList.remove("on")});
+}catch(err){if(arch)arch.classList.remove("on")}
+})();
+</script>
+<script>
+(function(){
+var btn=document.getElementById("music");
+if(!btn)return;
+var AC=window.AudioContext||window.webkitAudioContext;
+if(!AC){btn.hidden=true;return}
+var ctx,master,lp,timer,playing=false,step=0,next=0,E=60/72/2;
+var CH={C:[48,55,60,64],F:[41,48,53,57],G:[43,50,55,59]};
+var HB="CC FC FC GC CF CG CF CG CC FC FC GC".replace(/ /g,"").split("");
+var A=[[0,2,72],[2,2,72],[4,2,79],[6,2,79]],B=[[0,2,81],[2,2,81],[4,4,79]],C=[[0,2,77],[2,2,77],[4,2,76],[6,2,76]],D=[[0,2,74],[2,2,74],[4,4,72]],F=[[0,2,79],[2,2,79],[4,2,77],[6,2,77]],G=[[0,2,76],[2,2,76],[4,4,74]];
+var MEL=[A,B,C,D,F,G,F,G,A,B,C,D];
+var ARP=[0,1,2,1];
+function impulse(sec){var n=Math.floor(ctx.sampleRate*sec),b=ctx.createBuffer(2,n,ctx.sampleRate);for(var c=0;c<2;c++){var d=b.getChannelData(c);for(var i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2.6)}return b}
+function build(){
+ctx=new AC();
+master=ctx.createGain();master.gain.value=0;master.connect(ctx.destination);
+lp=ctx.createBiquadFilter();lp.type="lowpass";lp.frequency.value=2400;
+var verb=ctx.createConvolver();verb.buffer=impulse(2.4);
+var wet=ctx.createGain();wet.gain.value=.3;
+lp.connect(master);lp.connect(verb);verb.connect(wet);wet.connect(master);
+}
+function tone(m,t,dur,vol){
+var f=440*Math.pow(2,(m-69)/12);
+var g=ctx.createGain();
+g.gain.setValueAtTime(.0001,t);
+g.gain.exponentialRampToValueAtTime(vol,t+.012);
+g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+var o1=ctx.createOscillator();o1.type="triangle";o1.frequency.value=f;
+var o2=ctx.createOscillator();o2.type="sine";o2.frequency.value=f*2;
+var g2=ctx.createGain();g2.gain.value=.22;
+o1.connect(g);o2.connect(g2);g2.connect(g);g.connect(lp);
+o1.start(t);o2.start(t);o1.stop(t+dur+.05);o2.stop(t+dur+.05);
+}
+function sched(){
+while(next<ctx.currentTime+.25){
+var bar=Math.floor(step/8)%12,k=step%8,h=bar*2+(k>3?1:0),ch=CH[HB[h]],j=k%4;
+tone(ch[ARP[j]],next,1.3,.07);
+if(j===0)tone(ch[0]-12,next,1.8,.08);
+MEL[bar].forEach(function(n){if(n[0]===k)tone(n[2],next,Math.max(1,n[1]*E+.9),.12)});
+next+=E;step=(step+1)%96;
+}
+}
+function ui(){btn.setAttribute("aria-pressed",playing?"true":"false")}
+function play(){
+if(!ctx)build();
+try{if(navigator.audioSession)navigator.audioSession.type="playback"}catch(e){}
+ctx.resume();
+var now=ctx.currentTime;
+master.gain.cancelScheduledValues(now);
+master.gain.setValueAtTime(master.gain.value,now);
+master.gain.linearRampToValueAtTime(.55,now+1.5);
+next=now+.1;
+clearInterval(timer);timer=setInterval(sched,40);
+playing=true;ui();
+}
+function pause(){
+var now=ctx.currentTime;
+master.gain.cancelScheduledValues(now);
+master.gain.setValueAtTime(master.gain.value,now);
+master.gain.linearRampToValueAtTime(0,now+.8);
+clearInterval(timer);playing=false;ui();
+setTimeout(function(){if(!playing)ctx.suspend()},900);
+}
+btn.addEventListener("click",function(){playing?pause():play()});
+document.addEventListener("visibilitychange",function(){
+if(!ctx||!playing)return;
+document.hidden?ctx.suspend():ctx.resume();
+});
+})();
+</script>
+</body>
+</html>
